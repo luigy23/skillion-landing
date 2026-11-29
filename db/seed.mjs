@@ -11,7 +11,7 @@
  * lista de abajo, lanzar esto y relanzar el build. Escribir el contenido aquí
  * en vez de a mano en el Neon Console lo deja versionado y revisable en una PR.
  */
-import { neon } from '@neondatabase/serverless';
+import postgres from 'postgres';
 import fs from 'node:fs';
 
 import { legacyPosts } from './content/legacy-five.mjs';
@@ -32,7 +32,7 @@ const url =
   fs.readFileSync(new URL('../.env', import.meta.url), 'utf8').match(/DATABASE_URL="([^"]+)"/)?.[1];
 
 if (!url) throw new Error('Falta DATABASE_URL');
-const sql = neon(url);
+const sql = postgres(url, { max: 1, idle_timeout: 1 });
 
 const rows = [];
 for (const post of posts) {

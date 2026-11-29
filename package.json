@@ -13,11 +13,9 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "@neondatabase/serverless": "^1.1.0",
     "@tailwindcss/vite": "^4.1.11",
-    "@vercel/analytics": "^1.5.0",
-    "@vercel/speed-insights": "^1.2.0",
     "astro": "^5.12.1",
+    "postgres": "^3.4.9",
     "tailwindcss": "^4.1.11"
   }
 }

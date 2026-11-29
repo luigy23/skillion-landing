@@ -1,8 +1,6 @@
 ---
 import '../styles/global.css';
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
-import Analytics from '@vercel/analytics/astro';
-import SpeedInsights from "@vercel/speed-insights/astro";
 
 import { ClientRouter } from 'astro:transitions';
 import { getAlternates, type Alternates } from '../lib/i18n';
@@ -215,8 +213,6 @@ const absUrl = (path: string) => new URL(path, siteBase).href;
 	</head>
 	<body class="font-poppins">
 		<GoogleAnalytics />
-		<Analytics />
-		<SpeedInsights />
 
 		<!-- Language Switcher. El blog lo apaga: su nav ya trae uno propio y si
 		     no, salen dos selectores de idioma superpuestos. El script de abajo

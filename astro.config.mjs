@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
-import { neon } from '@neondatabase/serverless';
+import postgres from 'postgres';
 
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
@@ -29,7 +29,7 @@ function loadLastmod() {
     const map = new Map();
     if (!databaseUrl) return map;
     try {
-      const sql = neon(databaseUrl);
+      const sql = postgres(databaseUrl, { max: 1, idle_timeout: 1 });
       const rows = await sql`SELECT lang, slug, updated_at FROM blog_posts WHERE published = true`;
       /** @type {Record<string, Date | undefined>} */
       const newest = {};
