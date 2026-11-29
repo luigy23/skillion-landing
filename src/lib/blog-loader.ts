@@ -1,12 +1,12 @@
 import type { Loader } from 'astro/loaders';
-import { neon } from '@neondatabase/serverless';
+import postgres from 'postgres';
 
 /**
- * Loader del Content Layer que lee los posts de Neon en tiempo de BUILD.
+ * Loader del Content Layer que lee los posts de Postgres en tiempo de BUILD.
  *
  * El sitio sigue siendo `output: 'static'`: esto corre durante `astro build`,
  * no en cada request. Consecuencia práctica: publicar un post = insertar la
- * fila en el Neon Console y relanzar el build (deploy hook de Vercel).
+ * fila en la base y relanzar el build (db/README.md).
  *
  * Todo el acceso a datos del blog pasa por aquí. Si algún día hace falta
  * pasar a SSR, se cambia este fichero y `src/lib/blog.ts`; los componentes
@@ -88,12 +88,12 @@ export function neonBlogLoader(databaseUrl: string | undefined): Loader {
         // un build roto: se publicaría un índice sin artículos sin que nadie
         // se entere hasta que alguien lo abra.
         throw new Error(
-          'Falta DATABASE_URL: el blog se lee de Neon en build. ' +
-            'Ponla en .env (local) y en las variables de entorno de Vercel (Production y Preview).',
+          'Falta DATABASE_URL: el blog se lee de Postgres en build. ' +
+            'Ponla en .env (local); en producción la pone el despliegue.',
         );
       }
 
-      const sql = neon(databaseUrl);
+      const sql = postgres(databaseUrl, { max: 1, idle_timeout: 1 });
       const rows = (await sql`
         SELECT translation_key, lang, slug, title, excerpt, body, category, icon,
                cover_image, reading_minutes, xp, featured, author_name, author_bio,
@@ -150,7 +150,7 @@ export function neonBlogLoader(databaseUrl: string | undefined): Loader {
         });
       }
 
-      logger.info(`Cargados ${rows.length} posts desde Neon`);
+      logger.info(`Cargados ${rows.length} posts desde Postgres`);
     },
   };
 }

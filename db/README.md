@@ -1,19 +1,19 @@
 # Blog — de dónde salen los posts
 
-Los artículos viven en **Neon** (tabla `blog_posts`) y se leen **en tiempo de
+Los artículos viven en **Postgres** (tabla `blog_posts`) y se leen **en tiempo de
 build**, no en cada request. El sitio sigue siendo `output: 'static'`: no hay
 adapter, no hay funciones, el modelo de deploy del resto del proyecto no cambia.
 
 ```
-Neon Console  ──►  npm run build  ──►  HTML estático  ──►  Vercel
-   (escribes)      (loader lee)        (25 páginas)
+Postgres       ──►  npm run build  ──►  HTML estático  ──►  nginx
+   (escribes)       (loader lee)        (45 páginas)
 ```
 
 La contrapartida: **publicar exige un rebuild**. Un post nuevo no aparece solo.
 
 ## Orden obligatorio: primero el código, luego la base
 
-El sitio lee Neon **en tiempo de build**, así que la base y el código tienen que
+El sitio lee la base **en tiempo de build**, así que la base y el código tienen que
 ir sincronizados. Si escribes en la base algo que el código desplegado todavía
 no entiende, **rompes el build de producción**, no solo el tuyo.
 
@@ -25,7 +25,7 @@ esquema no conocía y fallaba con `InvalidContentEntryDataError`.
 La regla:
 
 1. Mergea a master el código que entiende el dato nuevo (esquema, enum, loader).
-2. Aplica la migración en Neon.
+2. Aplica la migración en la base.
 3. **Después** lanza el seed.
 
 Si tienes que escribir en la base antes, mete las filas con `published = false`:
@@ -34,7 +34,7 @@ verde hasta que las publiques.
 
 ## Publicar un artículo
 
-1. **Insertar la fila** en el SQL Editor del Neon Console. Hacen falta las dos
+1. **Insertar la fila** con psql en la base del blog. Hacen falta las dos
    versiones (ES y EN) con el mismo `translation_key` — así se enlazan los
    hreflang entre `/blog/<slug-en>` y `/es/blog/<slug-es>`.
 
@@ -72,12 +72,7 @@ verde hasta que las publiques.
    Sin esto el artículo cae a la imagen genérica al compartirse. La página
    comprueba si el fichero existe, así que olvidarlo no rompe el build.
 
-3. **Relanzar el build.** En Vercel, un
-   [deploy hook](https://vercel.com/docs/deploy-hooks) deja esto en una llamada:
-
-   ```bash
-   curl -X POST "https://api.vercel.com/v1/integrations/deploy/<hook>"
-   ```
+3. **Relanzar el despliegue** (está en el repo de infraestructura).
 
 ## Convenciones del cuerpo (markdown)
 
@@ -119,7 +114,7 @@ minúsculas sí llevan tilde con normalidad, así que títulos y cuerpo van bien
 | ---------------- | ------------------------------------------------------- |
 | `npm run seed`   | Reescribe los 5 artículos de ejemplo (idempotente)       |
 | `npm run og`     | Regenera las tarjetas OG de todos los posts publicados   |
-| `npm run build`  | Lee Neon y compila el sitio                              |
+| `npm run build`  | Lee la base y compila el sitio                           |
 
 ## Si algún día hace falta SSR
 

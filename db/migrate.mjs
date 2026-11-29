@@ -9,7 +9,7 @@
  * un blog de una tabla.
  */
 import { readFileSync } from 'node:fs';
-import { neon } from '@neondatabase/serverless';
+import postgres from 'postgres';
 
 function readEnv(file = '.env') {
   // Este script corre fuera de Vite, así que el .env se lee a mano.
@@ -70,7 +70,7 @@ if (!DATABASE_URL) {
   process.exit(1);
 }
 
-const sql = neon(DATABASE_URL);
+const sql = postgres(DATABASE_URL, { max: 1, idle_timeout: 1 });
 const statements = splitStatements(readFileSync(file, 'utf8'));
 
 console.log(`${statements.length} sentencias en ${file}\n`);
@@ -79,7 +79,7 @@ let failed = 0;
 for (const [index, statement] of statements.entries()) {
   const label = statement.replace(/\s+/g, ' ').slice(0, 74);
   try {
-    await sql.query(statement);
+    await sql.unsafe(statement);
     console.log(`  ${String(index + 1).padStart(2)}. OK    ${label}`);
   } catch (error) {
     failed += 1;
