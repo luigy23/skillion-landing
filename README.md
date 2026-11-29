@@ -1,11 +1,10 @@
 # skillion-landing
 
 Web de [skillion.app](https://skillion.app): Astro 5 en `output: 'static'`,
-Tailwind 4, servida desde el VPS de Skillion (nginx detrás de Traefik y
-Cloudflare). Dos idiomas (`/` y `/es/`) y un blog cuyos artículos viven en un
-Postgres del VPS y se leen al compilar. El despliegue está en
-`skillion-infra/skillion-landing/` (`deploy.sh`), que también replica las
-reglas de `vercel.json`: si cambias una aquí, cámbiala en su `nginx.conf`.
+Tailwind 4, servida desde nuestro propio servidor. Dos idiomas (`/` y `/es/`)
+y un blog cuyos artículos viven en Postgres y se leen al compilar. El
+despliegue vive en el repo de infraestructura y replica las reglas de
+`vercel.json`: si cambias una aquí, avisa para cambiarla allí también.
 
 ## Arrancar
 

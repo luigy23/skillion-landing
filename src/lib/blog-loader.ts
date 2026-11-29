@@ -6,7 +6,7 @@ import postgres from 'postgres';
  *
  * El sitio sigue siendo `output: 'static'`: esto corre durante `astro build`,
  * no en cada request. Consecuencia práctica: publicar un post = insertar la
- * fila en la base del VPS y relanzar el build (db/README.md).
+ * fila en la base y relanzar el build (db/README.md).
  *
  * Todo el acceso a datos del blog pasa por aquí. Si algún día hace falta
  * pasar a SSR, se cambia este fichero y `src/lib/blog.ts`; los componentes
@@ -89,7 +89,7 @@ export function neonBlogLoader(databaseUrl: string | undefined): Loader {
         // se entere hasta que alguien lo abra.
         throw new Error(
           'Falta DATABASE_URL: el blog se lee de Postgres en build. ' +
-            'Ponla en .env (local); en el VPS la pone el despliegue.',
+            'Ponla en .env (local); en producción la pone el despliegue.',
         );
       }
 

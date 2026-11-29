@@ -1,11 +1,11 @@
 # Blog — de dónde salen los posts
 
-Los artículos viven en un **Postgres del VPS** (contenedor `skillion-landing-db-1`, tabla `blog_posts`) y se leen **en tiempo de
+Los artículos viven en **Postgres** (tabla `blog_posts`) y se leen **en tiempo de
 build**, no en cada request. El sitio sigue siendo `output: 'static'`: no hay
 adapter, no hay funciones, el modelo de deploy del resto del proyecto no cambia.
 
 ```
-Postgres (VPS) ──►  npm run build  ──►  HTML estático  ──►  nginx (VPS)
+Postgres       ──►  npm run build  ──►  HTML estático  ──►  nginx
    (escribes)       (loader lee)        (45 páginas)
 ```
 
@@ -34,9 +34,7 @@ verde hasta que las publiques.
 
 ## Publicar un artículo
 
-1. **Insertar la fila** con psql en el VPS
-   (`ssh skillion`, luego
-   `docker exec -it skillion-landing-db-1 psql -U blog -d blog`). Hacen falta las dos
+1. **Insertar la fila** con psql en la base del blog. Hacen falta las dos
    versiones (ES y EN) con el mismo `translation_key` — así se enlazan los
    hreflang entre `/blog/<slug-en>` y `/es/blog/<slug-es>`.
 
@@ -74,11 +72,7 @@ verde hasta que las publiques.
    Sin esto el artículo cae a la imagen genérica al compartirse. La página
    comprueba si el fichero existe, así que olvidarlo no rompe el build.
 
-3. **Relanzar el build** desde `skillion-infra`:
-
-   ```bash
-   skillion-landing/deploy.sh
-   ```
+3. **Relanzar el despliegue** (está en el repo de infraestructura).
 
 ## Convenciones del cuerpo (markdown)
 
