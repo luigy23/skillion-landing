@@ -44,9 +44,63 @@ export interface ChangelogRelease {
 
 export const changelog: ChangelogRelease[] = [
   {
+    version: '3.2.0',
+    date: '2026-12-07',
+    highlight: true,
+    entries: [
+      {
+        icon: '⚔️',
+        tag: 'feature',
+        title: {
+          en: 'Boss fight',
+          es: 'Pelea contra un jefe',
+        },
+        description: {
+          en: 'Pick a boss, like the Couch King or the Endless Feed, and the habit that beats it. Every check-in hits it; miss your time and it attacks and you lose a life. Defeat it to win its pet and coins: your pets live in Achievements.',
+          es: 'Elige un jefe, como el Rey del Sofá o el Feed sin Fin, y el hábito que lo vence. Cada check-in le pega; si no lo haces a tiempo, te ataca y pierdes una vida. Derrótalo y gana su mascota y monedas: tus mascotas quedan en Logros.',
+        },
+      },
+      {
+        icon: '📸',
+        tag: 'improvement',
+        title: {
+          en: 'More in pacts',
+          es: 'Más en los pactos',
+        },
+        description: {
+          en: 'Dual photo in the check-in, with both cameras. Tap someone in the pact to see their profile. And in Survival, pick «N times every X weeks or months».',
+          es: 'Foto doble en el check-in, con las dos cámaras. Toca a alguien del pacto para ver su perfil. Y en Supervivencia, elige «N veces cada X semanas o meses».',
+        },
+      },
+      {
+        icon: '↕️',
+        tag: 'feature',
+        title: {
+          en: 'Sort your tasks',
+          es: 'Ordena tus tareas',
+        },
+        description: {
+          en: 'With the ⇅ button next to the filters, sort the list by due date, difficulty or energy.',
+          es: 'Con el botón ⇅ junto a los filtros, ordena la lista por fecha límite, dificultad o energía.',
+        },
+      },
+      {
+        icon: '⏰',
+        tag: 'feature',
+        title: {
+          en: 'A reminder for every time',
+          es: 'Un recordatorio para cada vez',
+        },
+        description: {
+          en: 'On a habit you do several times a day, pick a time for each one in Reminder. Each alert goes quiet once that time is done.',
+          es: 'En un hábito de varias veces al día, elige en Recordatorio una hora para cada vez. Cada aviso se calla cuando esa vez ya está hecha.',
+        },
+      },
+    ],
+  },
+  {
     version: '3.1.0',
     date: '2026-11-27',
-    highlight: true,
     entries: [
       {
         icon: '📋',
