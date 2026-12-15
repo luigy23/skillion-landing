@@ -24,7 +24,7 @@ export function apiMarkdown(lang: Lang, site: URL): string {
       : '> Read and change your own Skillion skills, tasks, routines and calendar (an RPG-style habit app). Premium only.',
     '',
     `- ${es ? 'URL base' : 'Base URL'}: ${BASE}`,
-    `- ${es ? 'Autenticación' : 'Authentication'}: \`Authorization: Bearer sk_live_…\` (${es ? 'la clave sale de la app: Ajustes → toca 7 veces la versión → API para desarrolladores' : 'get it in the app: Settings → tap the version 7 times → Developer API'})`,
+    `- ${es ? 'Autenticación' : 'Authentication'}: \`Authorization: Bearer sk_live_…\` (${es ? 'la clave sale de la app: Ajustes → Conecta tu asistente de IA → Crear mi clave' : 'get it in the app: Settings → Connect your AI assistant → Create my key'})`,
     `- MCP: ${MCP_URL} (${es ? 'mismas operaciones, misma clave' : 'same operations, same key'}): ${abs(es ? '/es/desarrolladores/' : '/developers/')}`,
     `- ${es ? 'Límites' : 'Limits'}: ${n(LIMITS.per_minute)}/min, ${n(LIMITS.per_day)}/${es ? 'día' : 'day'} (UTC), ${LIMITS.page_max} ${es ? 'por página' : 'per page'}, 64 KB ${es ? 'por cuerpo' : 'per body'}. ${es ? 'Al pasarte: 429 con retry-after.' : 'Over a limit: 429 with retry-after.'}`,
     `- ${es ? 'Listas' : 'Lists'}: ${es ? 'del cambio más antiguo al más nuevo; devuelve `next_cursor` como `cursor` hasta que sea null. Filtros comunes: limit, cursor, updated_since, include_deleted, include_archived.' : 'oldest change first; pass `next_cursor` back as `cursor` until it is null. Common filters: limit, cursor, updated_since, include_deleted, include_archived.'}`,
