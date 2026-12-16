@@ -61,16 +61,18 @@ const ALL: Client[] = [
   // ---- Iniciando sesión: basta la dirección del servidor (OAuth).
   {
     id: 'chatgpt', name: 'ChatGPT', signIn: true,
-    who: ['on the web', 'en la web'],
+    who: ['in the browser, not in its app', 'en el navegador, no en su app'],
     steps: [
-      ['Open `chatgpt.com/plugins`, tap the plus button and choose «Add custom MCP server». Name it Skillion, paste the address in «Server URL», pick «OAuth» as authentication, confirm «I understand and want to continue» and tap «Create as a plugin».',
-        'Abre `chatgpt.com/plugins`, toca el botón del más y elige «Add custom MCP server». Ponle de nombre Skillion, pega la dirección en «Server URL», elige «OAuth» como autenticación, confirma «I understand and want to continue» y toca «Create as a plugin».'],
+      ['The ChatGPT app cannot add it: open `chatgpt.com/plugins` in a browser, on your phone or computer, and sign in.',
+        'La app de ChatGPT no deja añadirlo: abre `chatgpt.com/plugins` en el navegador, del móvil o del ordenador, e inicia sesión.'],
+      ['Tap «Add» (or the plus button) and choose «Add custom MCP server». Name it Skillion, paste the address in «Server URL», pick «OAuth» as authentication, confirm «I understand and want to continue» and tap «Create as a plugin».',
+        'Toca «Agregar» (o el botón del más) y elige «Agregar servidor MCP personalizado». Ponle de nombre Skillion, pega la dirección en «URL del servidor», elige «OAuth» en «Autenticación», confirma «Entiendo y quiero continuar» y toca el botón que lo crea.'],
       ['Install the plugin it creates. In a new chat, type `@` and pick Skillion.',
-        'Instala el plugin que crea. En un chat nuevo, escribe `@` y elige Skillion.'],
+        'Instala el complemento que se crea. En un chat nuevo, escribe `@` y elige Skillion.'],
     ],
     snippets: [],
     note: ['OpenAI is opening this plan by plan: if you do not see «Add custom MCP server», your account does not have it yet. Some plans only let a server like this read, not change.',
-      'OpenAI lo va abriendo por planes: si no ves «Add custom MCP server», tu cuenta aún no lo tiene. Algunos planes solo dejan que un servidor así lea, no que cambie.'],
+      'OpenAI lo va abriendo por planes: si no ves «Agregar servidor MCP personalizado», tu cuenta aún no lo tiene. Algunos planes solo dejan que un servidor así lea, no que cambie.'],
     source: ['https://developers.openai.com/api/docs/guides/custom-mcp-server', 'https://developers.openai.com/plugins/deploy/connect-chatgpt'],
   },
   {

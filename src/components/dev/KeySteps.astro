@@ -3,8 +3,9 @@
  * Cómo sacar la clave en la app, paso a paso. Va en las dos páginas (MCP y
  * API): es lo primero que necesita cualquiera, programe o no.
  *
- * Los pasos y los rótulos salen de skillapp (settings_version_line.dart,
- * developer_api_settings_entry.dart): si allí cambian, se cambian aquí. Las
+ * Los pasos y los rótulos salen de skillapp (developer_api_settings_entry.dart,
+ * developer_api_screen.dart y sus textos developer_api_* de app_es/app_en.arb):
+ * si allí cambian, se cambian aquí. Las
  * capturas llegan aparte (public/images/developers/paso-N-<lang>.png); hasta
  * que existan, el paso sale sin hueco.
  */
@@ -23,43 +24,43 @@ const T = {
     title: 'Get your key',
     steps: [
       'Open Skillion and go to Settings.',
-      'Scroll to the bottom and tap the line «Version …» seven times in a row, with less than 2 seconds between taps. Your phone vibrates and you see «Developer options unlocked».',
-      'A new row appears in Settings: «Developer API». Open it.',
-      'Tap «Create key», give it a name and tap «Create». Then tap «Copy»: the key is shown only once. You can have up to 5 active keys and revoke any of them on that screen.',
+      'Tap «Connect your AI assistant». The first time, a short intro opens: tap «Connect my assistant».',
+      'Tap «Create my key», give it a name and tap «Create».',
+      'Tap «Copy key». On this phone you can see it again under «Your keys». You can have up to 5 active keys and delete any of them on that screen.',
     ],
     need:
-      'You need Skillion Premium and a registered account (not a guest one). Without Premium the row shows a ' +
-      'lock and opens the paywall.',
+      'You need Skillion Premium and a registered account (not a guest one). Without Premium the row shows the ' +
+      'Premium star and opens the paywall.',
     secret:
-      'Treat a key like a password: anyone with it can change your tasks. If one leaks, revoke it on that same screen.',
+      'Treat a key like a password: anyone with it can change your tasks. If one leaks, delete it on that same screen.',
     warn: 'Heads up',
     alt: [
       'Skillion screenshot with an arrow on the way into Settings',
-      'Screenshot of the bottom of Settings with an arrow on the version line',
-      'Screenshot of Settings with the new Developer API row',
-      'Screenshot of the new key with an arrow on Copy',
+      'Screenshot of Settings with an arrow on Connect your AI assistant',
+      'Screenshot of Connect your AI assistant with an arrow on Create my key',
+      'Screenshot of the new key with an arrow on Copy key',
     ],
   },
   es: {
     title: 'Tu clave',
     steps: [
       'Abre Skillion y ve a Ajustes.',
-      'Baja hasta el final y toca siete veces seguidas la línea «Versión …», con menos de 2 segundos entre toque y toque. El móvil vibra y sale «Opciones de desarrollador activadas».',
-      'En Ajustes aparece una fila nueva: «API para desarrolladores». Ábrela.',
-      'Toca «Crear clave», ponle un nombre y toca «Crear». Después toca «Copiar»: la clave solo se enseña una vez. Puedes tener hasta 5 activas y revocar cualquiera desde esa pantalla.',
+      'Toca «Conecta tu asistente de IA». La primera vez sale una presentación corta: toca «Conectar mi asistente».',
+      'Toca «Crear mi clave», ponle un nombre y toca «Crear».',
+      'Toca «Copiar clave». En este móvil puedes volver a verla en «Tus claves». Puedes tener hasta 5 activas y eliminar cualquiera desde esa pantalla.',
     ],
     need:
-      'Necesitas Skillion Premium y una cuenta registrada (no de invitado). Sin Premium la fila sale con candado ' +
-      'y abre la pantalla de suscripción.',
+      'Necesitas Skillion Premium y una cuenta registrada (no de invitado). Sin Premium la fila lleva la estrella ' +
+      'de Premium y abre la pantalla de suscripción.',
     secret:
-      'Trata la clave como una contraseña: quien la tenga puede cambiar tus tareas. Si se te escapa, revócala en ' +
+      'Trata la clave como una contraseña: quien la tenga puede cambiar tus tareas. Si se te escapa, elimínala en ' +
       'esa misma pantalla.',
     warn: 'Ojo',
     alt: [
       'Captura de Skillion con la flecha en la entrada a Ajustes',
-      'Captura del final de Ajustes con la flecha en la línea de la versión',
-      'Captura de Ajustes con la fila nueva API para desarrolladores',
-      'Captura de la clave nueva con la flecha en Copiar',
+      'Captura de Ajustes con la flecha en Conecta tu asistente de IA',
+      'Captura de Conecta tu asistente de IA con la flecha en Crear mi clave',
+      'Captura de la clave nueva con la flecha en Copiar clave',
     ],
   },
 }[lang];
