@@ -138,6 +138,7 @@
               "daily_deadline_time": null,
               "reminder_mode": "auto",
               "reminder_minute": null,
+              "reminder_minutes": null,
               "is_penalty": false,
               "status": "pending",
               "times_completed_this_period": 0,
@@ -238,6 +239,7 @@
             "daily_deadline_time": null,
             "reminder_mode": "auto",
             "reminder_minute": null,
+            "reminder_minutes": null,
             "is_penalty": false,
             "status": "pending",
             "times_completed_this_period": 0,
@@ -286,7 +288,7 @@
       "method": "POST",
       "path": "/tasks",
       "status": 201,
-      "description": "A task or habit. Completing it gives XP to its skills; recurring ones come back every period. Returns it as stored.",
+      "description": "A task or habit. Completing it gives XP to its skills; recurring ones come back every period. Returns it as stored. Create only the tasks the user asked for. If you are about to create more than 3 tasks at once (a routine, a plan, a list of habits), first show the user the whole list and wait for their yes before calling create_task.",
       "input": {
         "type": "object",
         "properties": {
@@ -502,6 +504,25 @@
               }
             ]
           },
+          "reminder_minutes": {
+            "anyOf": [
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 99,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1439
+                },
+                "description": "Every time of a several-times-a-day habit; the first is reminder_minute. null = one time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Every time of a several-times-a-day habit; the first is reminder_minute. null = one time"
+          },
           "is_penalty": {
             "type": "boolean",
             "description": "Missing the deadline takes XP away"
@@ -584,6 +605,7 @@
             "daily_deadline_time": null,
             "reminder_mode": "auto",
             "reminder_minute": null,
+            "reminder_minutes": null,
             "is_penalty": null,
             "status": "pending",
             "times_completed_this_period": 0,
@@ -834,6 +856,25 @@
               }
             ]
           },
+          "reminder_minutes": {
+            "anyOf": [
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 99,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1439
+                },
+                "description": "Every time of a several-times-a-day habit; the first is reminder_minute. null = one time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Every time of a several-times-a-day habit; the first is reminder_minute. null = one time"
+          },
           "is_penalty": {
             "type": "boolean",
             "description": "Missing the deadline takes XP away"
@@ -908,6 +949,7 @@
             "daily_deadline_time": "19:00",
             "reminder_mode": "auto",
             "reminder_minute": null,
+            "reminder_minutes": null,
             "is_penalty": false,
             "status": "pending",
             "times_completed_this_period": 0,
@@ -1312,7 +1354,7 @@
             "task_id": "7a5c0000-0000-4000-8000-000000000001",
             "title": "Warm up",
             "is_completed": true,
-            "completed_at": "2026-11-10T22:09:55.787Z",
+            "completed_at": "2026-12-19T21:10:16.845Z",
             "updated_at": "2026-11-10T12:00:10.000Z"
           }
         }
