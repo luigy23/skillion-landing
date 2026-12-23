@@ -49,6 +49,14 @@
     {
       "source": "/p/:code/",
       "destination": "/api/pact-link?code=:code"
+    },
+    {
+      "source": "/c/:slug",
+      "destination": "/api/creator-link?slug=:slug"
+    },
+    {
+      "source": "/c/:slug/",
+      "destination": "/api/creator-link?slug=:slug"
     }
   ],
   "headers": [

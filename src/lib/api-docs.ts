@@ -295,6 +295,7 @@ const FIELD_TEXT: Record<string, readonly [string, string]> = {
   'tasks.daily_deadline_time': ['`HH:mm`, for recurring tasks.', '`HH:mm`, para tareas recurrentes.'],
   'tasks.reminder_mode': ['Default `auto`.', '`auto` por defecto.'],
   'tasks.reminder_minute': ['Minute of the day, with `custom`.', 'Minuto del día, con `custom`.'],
+  'tasks.reminder_minutes': ['Every reminder time of a habit done several times a day; the first is `reminder_minute`. `null` for a single one.', 'Todas las horas de aviso de un hábito de varias veces al día; la primera es `reminder_minute`. `null` para una sola.'],
   'tasks.is_penalty': ['Missing the deadline takes the rewards away.', 'Si pasa el plazo, pierdes la recompensa.'],
   'tasks.skills': ['Every skill it gives XP to.', 'Cada skill a la que da XP.'],
   'tasks.skills[].skill_id': ['One of your skills.', 'Una de tus skills.'],
