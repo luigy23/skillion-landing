@@ -37,16 +37,158 @@ export interface ChangelogRelease {
   /** Optional release codename, shown next to the version. */
   codename?: Localized;
   /** Look of the app's what's-new modal for this release, when it isn't the
-   *  default one. 'halloween' mirrors ChangelogSkin.halloween in skillapp. */
-  skin?: 'halloween';
+   *  default one. Each mirrors the ChangelogSkin of the same name in skillapp. */
+  skin?: 'halloween' | 'christmas' | 'newYear';
   entries: ChangelogEntry[];
 }
 
 export const changelog: ChangelogRelease[] = [
   {
+    version: '3.4.0',
+    date: '2026-12-28',
+    highlight: true,
+    skin: 'newYear',
+    codename: {
+      en: 'New Year',
+      es: 'Año Nuevo',
+    },
+    entries: [
+      {
+        icon: '🎆',
+        tag: 'feature',
+        title: {
+          en: 'New Year outfits',
+          es: 'Ropa de Año Nuevo',
+        },
+        description: {
+          en: 'Tuxedo, sequins, 2027 glasses and sparklers. In the Store until January 10, and whatever you buy is yours to keep.',
+          es: 'Esmoquin, lentejuelas, gafas 2027 y bengalas. En la tienda hasta el 10 de enero, y lo que compres se queda contigo.',
+        },
+      },
+      {
+        icon: '🧙',
+        tag: 'feature',
+        title: {
+          en: 'Your 2026 in Skillion',
+          es: 'Tu 2026 en Skillion',
+        },
+        description: {
+          en: 'Your tasks, your best streak and your power hour, ready to show off. Find it in Tasks until January 15.',
+          es: 'Tus tareas, tu mejor racha y tu hora de poder, listos para presumir. Lo tienes en Tareas hasta el 15 de enero.',
+        },
+      },
+      {
+        icon: '📅',
+        tag: 'feature',
+        title: {
+          en: 'Repeat every few days',
+          es: 'Repite cada varios días',
+        },
+        description: {
+          en: 'Every 3 days, every 2 weeks, every month… You pick the number, and its days off don’t count against you.',
+          es: 'Cada 3 días, cada 2 semanas, cada mes… Tú pones el número, y los días que no toca no te cuentan.',
+        },
+      },
+      {
+        icon: '🔎',
+        tag: 'feature',
+        title: {
+          en: 'Search your tasks',
+          es: 'Busca entre tus tareas',
+        },
+        description: {
+          en: 'More than 20 tasks? Tap the magnifying glass and type. It finds archived ones too, and in Pacts it searches by person.',
+          es: '¿Más de 20 tareas? Toca la lupa y escribe. También encuentra las archivadas, y en Pactos busca por persona.',
+        },
+      },
+      {
+        icon: '⭐',
+        tag: 'fix',
+        title: {
+          en: 'Your XP is safe',
+          es: 'Tu XP, a salvo',
+        },
+        description: {
+          en: 'Signing in on a new phone could take XP away. Not anymore: it arrives just as you left it.',
+          es: 'Entrar con tu cuenta en un teléfono nuevo te podía quitar XP. Ya no: llega como la dejaste.',
+        },
+      },
+    ],
+  },
+  {
+    version: '3.3.0',
+    date: '2026-12-23',
+    skin: 'christmas',
+    codename: {
+      en: 'Christmas',
+      es: 'Navidad',
+    },
+    entries: [
+      {
+        icon: '🎄',
+        tag: 'feature',
+        title: {
+          en: 'Christmas theme',
+          es: 'Tema de Navidad',
+        },
+        description: {
+          en: 'Snow, lights and ornaments all over the app; shake your phone and it snows harder. With Premium or its free trial, claim it until January 6 and it’s yours forever.',
+          es: 'Nieve, luces y adornos por toda la app; agita el teléfono y nieva más. Con Premium o en la prueba gratis, reclámalo hasta el 6 de enero y es tuyo para siempre.',
+        },
+      },
+      {
+        icon: '🎅',
+        tag: 'feature',
+        title: {
+          en: 'Christmas clothes',
+          es: 'Ropa de Navidad',
+        },
+        description: {
+          en: 'Your avatar as Santa, a reindeer or an elf. In the Store until January 6, and whatever you buy is yours to keep.',
+          es: 'Tu avatar de Papá Noel, de reno o de elfo. En la tienda hasta el 6 de enero, y lo que compres se queda contigo.',
+        },
+      },
+      {
+        icon: '🔥',
+        tag: 'feature',
+        title: {
+          en: 'Streak rewards',
+          es: 'Recompensas por racha',
+        },
+        description: {
+          en: 'Put a lock on your treat: pick the skill and the days, and only your streak opens it.',
+          es: 'Ponle un candado a tu capricho: eliges la habilidad y los días, y solo tu racha lo abre.',
+        },
+      },
+      {
+        icon: '⭐',
+        tag: 'feature',
+        title: {
+          en: 'Secret achievements',
+          es: 'Logros secretos',
+        },
+        description: {
+          en: 'There are five in hiding, and we won’t say how to earn them. Check your profile: you may already have one.',
+          es: 'Hay cinco escondidos y no te decimos cómo se ganan. Mira tu perfil: puede que ya tengas uno.',
+        },
+      },
+      {
+        icon: '📅',
+        tag: 'fix',
+        title: {
+          en: 'Tasks on their day',
+          es: 'Tareas en su día',
+        },
+        description: {
+          en: 'If it’s due Monday, Wednesday and Friday, you only see it on those days. And “Skip” on an overdue one no longer takes away today’s.',
+          es: 'Si toca lunes, miércoles y viernes, solo la ves esos días. Y «Skipear» una vencida ya no te quita la de hoy.',
+        },
+      },
+    ],
+  },
+  {
     version: '3.2.0',
     date: '2026-12-07',
-    highlight: true,
     entries: [
       {
         icon: '⚔️',
