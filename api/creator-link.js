@@ -79,8 +79,8 @@ async function lookUp(slug) {
   try {
     const res = await fetch(`${STUDIO}/public/${slug}`, { signal: AbortSignal.timeout(3000) })
     if (res.status === 404) return { known: false }
-    const { creator, offer } = res.ok ? await res.json() : {}
-    return creator?.name ? { known: true, creator, offer: offer === true } : { known: true, outage: true }
+    const { creator, offer, ad } = res.ok ? await res.json() : {}
+    return creator?.name ? { known: true, creator, offer: offer === true, ad: ad !== false } : { known: true, outage: true }
   } catch {
     return { known: true, outage: true }
   }
@@ -116,7 +116,7 @@ export default async function handler(req, res) {
   }
   const lang = pickLang(req.headers['accept-language'], Object.keys(T))
   const t = T[lang]
-  const { known, creator, offer, outage } = await lookUp(slug)
+  const { known, creator, offer, ad, outage } = await lookUp(slug)
   const title = creator ? t.title(creator.name) : t.generic
   const url = `${SITE}/c/${slug}/`
   const play = known ? `${PLAY}&referrer=${encodeURIComponent(`creator=${slug}`)}` : PLAY
@@ -220,7 +220,7 @@ export default async function handler(req, res) {
         <div class="url">skillion.app/c/${slug}</div>
         <div class="stores"><a href="${APP_STORE}">App Store</a><a href="${esc(play)}">Google Play</a></div>
       </div>
-      ${offer ? `<p class="ad">${esc(t.ad(creator.name))}</p>` : ''}
+      ${ad ? `<p class="ad">${esc(t.ad(creator.name))}</p>` : ''}
     </div>
   </div>
 </main>
