@@ -159,9 +159,20 @@ export default async function handler(req, res) {
     // The app reads this link from the clipboard on its first launch.
     go.addEventListener('click', function (ev) {
       ev.preventDefault();
-      var done = function () { document.getElementById('copied').hidden = false; location.href = ${JSON.stringify(APP_STORE)}; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
-      else done();
+      var leave = function () { location.href = ${JSON.stringify(APP_STORE)}; };
+      var copied = function () { document.getElementById('copied').hidden = false; setTimeout(leave, 700); };
+      // Browsers inside other apps may refuse the clipboard API.
+      var byHand = function () {
+        var box = document.createElement('textarea');
+        box.value = url; box.readOnly = true; box.style.cssText = 'position:fixed;top:0;opacity:0';
+        document.body.appendChild(box); box.select(); box.setSelectionRange(0, url.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        box.remove();
+        ok ? copied() : leave();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied, byHand);
+      else byHand();
     });
   } else {
     go.hidden = true;
